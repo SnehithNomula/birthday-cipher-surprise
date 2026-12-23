@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { birthdayConfig } from "../birthday.config";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -81,11 +82,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PROJECT BIRTHDAY.exe" },
-      { name: "description", content: "A personal birthday surprise, encrypted with code and sent with love." },
+      { title: `PROJECT BIRTHDAY.exe — A birthday surprise for ${birthdayConfig.recipient}` },
+      { name: "description", content: `A friendly birthday surprise made by a friend for ${birthdayConfig.recipient}, with a special video and birthday wishes.` },
       { name: "theme-color", content: "#090e0b" },
-      { property: "og:title", content: "PROJECT BIRTHDAY.exe" },
-      { property: "og:description", content: "A personal birthday surprise, encrypted with code and sent with love." },
+      { property: "og:title", content: `PROJECT BIRTHDAY.exe — A birthday surprise for ${birthdayConfig.recipient}` },
+      { property: "og:description", content: `A friendly birthday surprise made by a friend for ${birthdayConfig.recipient}, with a special video and birthday wishes.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
