@@ -1,4 +1,4 @@
 # Current tasks
-- [x] Create polished boot, decryption, reconstruction, video, and birthday-message flow.
-- [x] Add local video preview, personalization configuration, and replacement instructions.
-- [x] Verify desktop/mobile, reduced motion, interactions, and tests.
+- [ ] Replace the terminal reveal and video area with a warm portrait-and-letter experience for Kavya.
+- [ ] Preserve the exact birthday letter, emphasize the two requested lines, and add Roll No. 20 personalization.
+- [ ] Document the empty portrait slot and verify desktop, mobile, accessibility, reduced motion, replay, and tests.

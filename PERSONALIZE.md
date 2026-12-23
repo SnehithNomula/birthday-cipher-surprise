@@ -1,25 +1,27 @@
 # Personalize PROJECT BIRTHDAY.exe
 
-This website is a birthday surprise **from you, the sender and site owner, to your friend Kavya (she/her)**. Kavya receives and opens the surprise; she is not being asked to create her own birthday website. Keep your wording friendly and celebratory, without romantic assumptions or invented shared memories.
+This website is a birthday surprise **from you, Roll No. 20, to your college best friend Kavya (she/her), Roll No. 19**. Kavya receives and opens the surprise; she is not being asked to create her own birthday website. The wording is sincere, warm, and friendship-focused.
 
-## Recipient and birthday message
-Open **src/birthday.config.ts** and replace:
-- `recipient`: already set to `Kavya`, the friend receiving your surprise.
-- `message`: a friendly sample birthday wish addressed to Kavya. Replace it with your own birthday wish if you like.
-- `signOff`: replace `[Your name]` with **your name as the sender**, not Kavya’s name.
+## Kavya’s portrait and birthday letter
+Open **src/birthday.config.ts** to edit:
+- `recipient`: already set to `Kavya`.
+- `openingLine`: the short line connecting Roll No. 19 and Roll No. 20.
+- `message`: the complete birthday letter to Kavya. Paragraphs are separated by a blank line. The phrases “I'll always be your well-wisher” and “I'm going to miss you” receive special visual emphasis automatically.
+- `signOff`: already set to `Your Roll No. 20`.
 
-Keep the surrounding quotation marks. Text is rendered safely, not as HTML. The supplied paragraph is sample copy, not a claim about the recipient.
+Text is rendered safely, not as HTML. Keep the letter’s meaning and friendship-focused tone when editing.
 
-## Add the real video for everyone
-1. Use an MP4 video with H.264 video and AAC audio for broad browser support. A landscape 16:9 video fits best; other sizes are contained without cropping. Compress long videos for mobile connections.
-2. Add your video to the project's **public** folder and name it **birthday.mp4**. In Lovable, you can attach your video and ask to place it at this path and connect it. No separate storage service is needed.
-3. In **src/birthday.config.ts**, change `videoSrc: ""` to `videoSrc: "/birthday.mp4"`.
-4. Publish the site, or click Update in the publish dialog if it is already published. Send the hosted URL to Kavya so she can open the surprise you made for her.
+## Add Kavya’s real photo for everyone
+No portrait is included, and no generated or stock substitute is used. Until you add one, the page shows a clearly labelled **KAVYA’S PORTRAIT** slot.
 
-No video is included initially, no stock video is substituted, and there is no autoplay. The actual video uses accessible native controls, plays inline on phones, and does not fetch media until played. If a video cannot play, the site shows an explicit error and lets you preview another local file.
+1. Choose a portrait-oriented JPG, PNG, or WebP photo of Kavya that you have permission to publish. A 4:5 portrait fits best; other sizes are cropped gently to fill the frame.
+2. Add the real photo to the project's **public** folder and name it **kavya.jpg**. In Lovable, attach the photo and ask to place it at this path. No storage service or database is needed.
+3. In **src/birthday.config.ts**, change `photoSrc: ""` to `photoSrc: "/kavya.jpg"`. If you use a different filename or extension, use that exact path instead.
+4. Check the preview, then publish the site yourself when you are ready. Send the hosted URL to Kavya so she can open your surprise.
 
-## Preview a video privately on your device
-As the sender, after decrypting, choose **Sender: preview a video** and select the birthday video you prepared for Kavya. It stays on your device and is never uploaded. This preview is temporary: refreshing removes it, and other visitors won't see it. This is a sender setup tool, not a request for Kavya to supply her own video. To make your video part of the published surprise for Kavya, follow the steps above.
+The dedicated image component is **src/components/KavyaPortrait.tsx**. Its real image includes alternative text, reserved dimensions to prevent layout shifts, and high loading priority. A missing or broken image falls back to the labelled empty slot.
 
 ## Controls and accessibility
-Sound starts off. Turning it on enables a quiet synthesized unlock chime after an interaction. Visual effects can be paused from the header, and reduced-motion preferences are respected automatically. Initialization is skippable. Unlock is decorative storytelling, not security; a published site and its video are available to anyone with access to the hosted URL. Do not include sensitive footage you do not want that audience to see.
+Sound starts off. Turning it on enables a quiet synthesized unlock chime after an interaction. Visual effects can be paused from the header, and reduced-motion preferences are respected automatically. Initialization is skippable, the reveal requires an explicit click, and **Replay the surprise** returns to the locked introduction.
+
+Unlock is decorative storytelling, not security. A published site and its portrait are available to anyone with access to the hosted URL. Do not include a photo you do not want that audience to see.

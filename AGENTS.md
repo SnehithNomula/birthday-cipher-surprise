@@ -31,4 +31,4 @@ use the editor.
 
 ## Project architecture
 - Keep the birthday experience client-side with no authentication or database; it is a shareable personal experience.
-- Keep editable recipient, message, signature, and video path in `src/birthday.config.ts`; local file previews are temporary and never uploaded.
+- Keep editable recipient, message, signature, and portrait path in `src/birthday.config.ts`; use only local assets and never substitute a generated portrait for Kavya.
